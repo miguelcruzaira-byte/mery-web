@@ -5,7 +5,7 @@ RUN jar xf /tmp/Mery-Web-Render.zip && mvn -B -f server-java/pom.xml -Dmaven.tes
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app/server-java
-COPY --from=build /proyecto/server-java/target/mery-web-1.0.0.jar app.jar
+COPY --from=build /proyecto/server-java/target/mery-web.jar app.jar
 COPY --from=build /proyecto/client/dist/ /app/client/dist/
 ENV JAVA_TOOL_OPTIONS="-Xmx256m -XX:+ExitOnOutOfMemoryError"
 EXPOSE 10000
