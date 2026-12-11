@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mery-web
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: MERY_ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
